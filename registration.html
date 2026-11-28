@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f0fe;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            width: min(350px, 90%);
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+        }
+        input, select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            margin: 9px 0;
+        }
+        button {
+            background: green;
+            color: white;
+            padding: 11px 25px;
+            border: 0;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #message { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h2>Student Registration Form</h2>
+        <form onsubmit="registerStudent(event)">
+            <input type="text" name="name" placeholder="Enter Name" required>
+            <input type="email" name="email" placeholder="Enter Email" required>
+            <input type="text" name="rollNumber" placeholder="Enter Roll Number" required>
+            <select name="branch" required>
+                <option value="">Select Branch</option>
+                <option>CSE</option>
+                <option>ECE</option>
+                <option>EEE</option>
+                <option>IT</option>
+            </select>
+            <input type="tel" name="phone" placeholder="Enter Phone Number" required>
+            <button type="submit">Register</button>
+        </form>
+        <p id="message" role="status"></p>
+    </main>
+    <script>
+        function registerStudent(event) {
+            event.preventDefault();
+            document.getElementById("message").textContent =
+                "Registration Successful!";
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
